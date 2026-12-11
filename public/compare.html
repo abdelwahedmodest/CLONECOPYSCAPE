@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copyscape - Compare Articles or Web Pages</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="cs-header" class="cs-header"></header>
+
+  <main class="container" style="padding-top:28px;padding-bottom:48px;">
+    <h1 style="margin:0 0 8px;font-size:28px;color:#0f172a;">Compare Articles or Web Pages</h1>
+    <p style="margin:0 0 22px;color:var(--cs-text-muted);font-size:14.5px;">
+      Free side-by-side comparison of any two web pages, two pasted texts, or a web page and text. No account required.
+    </p>
+
+    <div id="compare-form-card" class="cs-card" style="margin-bottom:24px;">
+      <form id="compare-form">
+        <div class="cs-compare-grid">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong>Item 1</strong>
+              <select id="cmp-mode-1" class="cs-select" style="width:auto;padding:5px 10px;">
+                <option value="text">Paste Text</option>
+                <option value="url">Web Page URL</option>
+              </select>
+            </div>
+            <input id="cmp-url-1" type="text" class="cs-input hidden" placeholder="https://example.com/article-1" />
+            <textarea id="cmp-text-1" class="cs-textarea" placeholder="Paste your first article or text here..."></textarea>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong>Item 2</strong>
+              <select id="cmp-mode-2" class="cs-select" style="width:auto;padding:5px 10px;">
+                <option value="text">Paste Text</option>
+                <option value="url">Web Page URL</option>
+              </select>
+            </div>
+            <input id="cmp-url-2" type="text" class="cs-input hidden" placeholder="https://example.com/article-2" />
+            <textarea id="cmp-text-2" class="cs-textarea" placeholder="Paste your second article or text here..."></textarea>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div style="display:flex;gap:10px;align-items:center;">
+            <button id="cmp-submit-btn" type="submit" class="cs-btn cs-btn-primary">Compare Items</button>
+            <button id="cmp-demo-btn" type="button" class="cs-btn cs-btn-secondary">Load Sample Texts</button>
+          </div>
+          <span style="font-size:13px;color:var(--cs-text-light);">Unlimited free 1-to-1 comparisons</span>
+        </div>
+      </form>
+      <div id="compare-error"></div>
+    </div>
+
+    <!-- Side-by-Side Output View (matching 1.jpeg) -->
+    <div id="compare-output" class="hidden">
+      <div id="cmp-banner" class="cs-status-banner"></div>
+
+      <div class="cs-compare-stats">
+        <div id="cmp-stat-1">Item 1: 0 words (0% matched)</div>
+        <div id="cmp-stat-2">Item 2: 0 words (0% matched)</div>
+      </div>
+
+      <div class="cs-compare-grid">
+        <div class="cs-compare-col">
+          <div id="cmp-col-head-1" class="cs-compare-col-head">Item 1</div>
+          <div id="cmp-col-body-1" class="cs-compare-col-body"></div>
+        </div>
+        <div class="cs-compare-col">
+          <div id="cmp-col-head-2" class="cs-compare-col-head">Item 2</div>
+          <div id="cmp-col-body-2" class="cs-compare-col-body"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;">
+        <a href="#" id="cmp-reset-link">Perform another comparison...</a>
+        <a href="/premium.php">Check your content against the entire Internet with Copyscape Premium.</a>
+      </div>
+    </div>
+  </main>
+
+  <footer id="cs-footer" class="cs-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/compare.js"></script>
+</body>
+</html>

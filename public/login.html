@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In - Copyscape</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="cs-header" class="cs-header"></header>
+
+  <main class="container" style="padding-top:44px;padding-bottom:60px;max-width:460px;">
+    <div class="cs-card">
+      <h1 style="margin-top:0;font-size:24px;">Log in to Copyscape</h1>
+      <p style="font-size:13.5px;color:var(--cs-text-muted);">
+        Demo Premium credentials: <code>demo</code> / <code>demo1234</code>
+      </p>
+      <form id="login-form">
+        <div class="cs-form-group">
+          <label for="login-user">Username</label>
+          <input id="login-user" type="text" class="cs-input" value="demo" required />
+        </div>
+        <div class="cs-form-group">
+          <label for="login-pass">Password</label>
+          <input id="login-pass" type="password" class="cs-input" value="demo1234" required />
+        </div>
+        <button type="submit" class="cs-btn cs-btn-primary" style="width:100%;">Log In</button>
+      </form>
+      <div id="login-error"></div>
+      <p style="margin-top:16px;font-size:13.5px;text-align:center;">
+        Don't have an account? <a href="/signup.php">Sign up for Copyscape Premium</a>
+      </p>
+    </div>
+  </main>
+
+  <footer id="cs-footer" class="cs-footer"></footer>
+  <script src="/js/common.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      await CopyscapeUI.initChrome("default");
+      document.getElementById("login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById("login-error");
+        errEl.innerHTML = "";
+        try {
+          await CopyscapeUI.apiFetch("/api/web/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              username: document.getElementById("login-user").value,
+              password: document.getElementById("login-pass").value,
+            }),
+          });
+          window.location.href = "/account.php";
+        } catch (err) {
+          errEl.innerHTML = `<div class="cs-alert cs-alert-error">${CopyscapeUI.escapeHtml(err.message)}</div>`;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

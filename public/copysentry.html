@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copysentry - Automated Plagiarism Monitoring</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="cs-header" class="cs-header"></header>
+
+  <main class="container" style="padding-top:28px;padding-bottom:48px;">
+    <h1 style="margin:0 0 8px;font-size:28px;color:#0f172a;">Copysentry Automated Monitoring</h1>
+    <p style="margin:0 0 22px;color:var(--cs-text-muted);font-size:14.5px;">
+      Protect your web pages continuously. Copysentry automatically scans the web for new copies and sends email alerts.
+    </p>
+
+    <div class="cs-cards-2" style="margin-bottom:26px;">
+      <div class="cs-card">
+        <h3>Copysentry Standard</h3>
+        <div style="font-size:22px;font-weight:700;color:var(--cs-navy);margin-bottom:6px;">$4.95 / month</div>
+        <p style="font-size:13.8px;color:var(--cs-text-muted);margin:0;">
+          Monitors up to 10 pages with <strong>weekly</strong> automated scans and instant email alerts.
+        </p>
+      </div>
+      <div class="cs-card">
+        <h3>Copysentry Professional</h3>
+        <div style="font-size:22px;font-weight:700;color:var(--cs-navy);margin-bottom:6px;">$19.95 / month</div>
+        <p style="font-size:13.8px;color:var(--cs-text-muted);margin:0;">
+          Monitors up to 10 pages with <strong>daily</strong> automated scans and priority email alerts.
+        </p>
+      </div>
+    </div>
+
+    <div id="cs-auth-gate" class="cs-alert cs-alert-warning hidden">
+      Please <a href="/login.php"><strong>log in</strong></a> (Demo: <code>demo</code> / <code>demo1234</code>) or <a href="/signup.php?product=copysentry"><strong>sign up</strong></a> to manage Copysentry monitors and view alerts.
+    </div>
+
+    <div id="cs-dashboard" class="hidden">
+      <div class="cs-card" style="margin-bottom:22px;">
+        <h2 style="margin-top:0;font-size:19px;">Add Monitored Web Page</h2>
+        <form id="mon-form" class="cs-cards-3" style="align-items:end;">
+          <div class="cs-form-group" style="margin:0;">
+            <label for="mon-url">Page URL to Monitor</label>
+            <input id="mon-url" type="text" class="cs-input" placeholder="https://www.myoriginalblog.com/ai-content-guide" required />
+          </div>
+          <div class="cs-form-group" style="margin:0;">
+            <label for="mon-tier">Scan Frequency</label>
+            <select id="mon-tier" class="cs-select">
+              <option value="standard">Standard (Weekly — $4.95/mo/10 pages)</option>
+              <option value="professional">Professional (Daily — $19.95/mo/10 pages)</option>
+            </select>
+          </div>
+          <div class="cs-form-group" style="margin:0;">
+            <label for="mon-email">Alert Email</label>
+            <input id="mon-email" type="email" class="cs-input" placeholder="alerts@yoursite.com" />
+          </div>
+          <div>
+            <button id="mon-submit" type="submit" class="cs-btn cs-btn-primary">Start Monitoring</button>
+          </div>
+        </form>
+        <div id="mon-feedback"></div>
+      </div>
+
+      <div class="cs-card" style="margin-bottom:22px;">
+        <h2 style="margin-top:0;font-size:19px;">Monitored Pages</h2>
+        <div id="mon-list"></div>
+      </div>
+
+      <div class="cs-card">
+        <h2 style="margin-top:0;font-size:19px;">Detected Plagiarism Alerts</h2>
+        <div id="alerts-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="cs-footer" class="cs-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/copysentry.js"></script>
+</body>
+</html>

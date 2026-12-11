@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copyscape Premium - Advanced Plagiarism Search</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="cs-header" class="cs-header"></header>
+
+  <main class="container" style="padding-top:28px;padding-bottom:48px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;margin-bottom:18px;">
+      <div>
+        <h1 style="margin:0 0 6px;font-size:28px;color:#0f172a;">Copyscape Premium</h1>
+        <p style="margin:0;color:var(--cs-text-muted);font-size:14.5px;">
+          Prepaid pay-as-you-go: <strong>$0.03</strong> for up to 200 words, plus <strong>$0.01</strong> per additional 100 words.
+        </p>
+      </div>
+      <div id="premium-balance-pill" class="cs-card" style="padding:10px 16px;"></div>
+    </div>
+
+    <div id="premium-auth-gate" class="cs-alert cs-alert-warning hidden">
+      You are not logged in. <a href="/login.php"><strong>Log in</strong></a> (or try demo account <code>demo</code> / <code>demo1234</code>) or <a href="/signup.php?product=premium"><strong>Sign up</strong></a> to run Premium searches, Batch Search, Private Index, and AI Detection.
+    </div>
+
+    <div class="cs-tabs" id="premium-tabs">
+      <button class="cs-tab-btn active" data-tab="scan">Single Scan (URL / Text / PDF / Word)</button>
+      <button class="cs-tab-btn" data-tab="aicheck">AI Content Check</button>
+      <button class="cs-tab-btn" data-tab="batch">Batch Search (up to 10,000)</button>
+      <button class="cs-tab-btn" data-tab="private">Private Index</button>
+      <button class="cs-tab-btn" data-tab="exclusions">Site Exclusions</button>
+      <button class="cs-tab-btn" data-tab="cases">Case Tracking</button>
+      <button class="cs-tab-btn" data-tab="team">Team Management</button>
+    </div>
+
+    <!-- TAB 1: SINGLE SCAN -->
+    <section id="tab-scan" class="cs-card">
+      <h2 style="margin-top:0;font-size:20px;">Premium Plagiarism Search</h2>
+      <form id="premium-scan-form">
+        <div class="cs-cards-2" style="margin-bottom:14px;">
+          <div class="cs-form-group" style="margin:0;">
+            <label for="ps-operation">Search Scope</label>
+            <select id="ps-operation" class="cs-select">
+              <option value="csearch">Public Web Index (csearch — 1x rate)</option>
+              <option value="psearch">Private Index Only (psearch — 1x rate)</option>
+              <option value="cpsearch">Combined Public + Private (cpsearch — 2x rate)</option>
+            </select>
+          </div>
+          <div class="cs-form-group" style="margin:0;">
+            <label for="ps-exclude">Exclude Domains (comma-separated, optional)</label>
+            <input id="ps-exclude" type="text" class="cs-input" placeholder="e.g. myblog.com, partner.org" />
+          </div>
+        </div>
+
+        <div class="cs-form-group">
+          <label for="ps-url">Option A — Web Page URL</label>
+          <input id="ps-url" type="text" class="cs-input" placeholder="https://www.example.com/article" />
+        </div>
+
+        <div class="cs-form-group">
+          <label for="ps-text">Option B — Paste Text (Live cost estimator)</label>
+          <textarea id="ps-text" class="cs-textarea" placeholder="Paste draft article text here..."></textarea>
+          <div id="ps-estimate" style="font-size:12.5px;color:var(--cs-text-muted);margin-top:5px;">
+            0 words &bull; Estimated cost: $0.00
+          </div>
+        </div>
+
+        <div class="cs-form-group">
+          <label for="ps-file">Option C — Upload PDF or Word (.docx, .pdf, .txt)</label>
+          <input id="ps-file" type="file" accept=".pdf,.docx,.txt,.html" class="cs-input" />
+        </div>
+
+        <button id="ps-submit-btn" type="submit" class="cs-btn cs-btn-primary">Run Premium Search</button>
+      </form>
+      <div id="ps-feedback"></div>
+    </section>
+
+    <!-- TAB 2: AI CHECK -->
+    <section id="tab-aicheck" class="cs-card hidden">
+      <h2 style="margin-top:0;font-size:20px;">AI-Generated Text Detection (<code>aicheck</code>)</h2>
+      <p style="font-size:13.8px;color:var(--cs-text-muted);">
+        Separate from web plagiarism search, <code>aicheck</code> returns a global AI probability score (0.01 to 0.99) and per-segment breakdown.
+      </p>
+      <form id="ai-check-form">
+        <div class="cs-form-group">
+          <label for="ai-text">Paste Text for AI Analysis</label>
+          <textarea id="ai-text" class="cs-textarea" placeholder="Paste article text to analyze..."></textarea>
+        </div>
+        <button id="ai-submit-btn" type="submit" class="cs-btn cs-btn-primary">Analyze AI Score</button>
+      </form>
+      <div id="ai-result-box" style="margin-top:18px;"></div>
+    </section>
+
+    <!-- TAB 3: BATCH SEARCH -->
+    <section id="tab-batch" class="cs-card hidden">
+      <h2 style="margin-top:0;font-size:20px;">Batch Search (Up to 10,000 Pages)</h2>
+      <p style="font-size:13.8px;color:var(--cs-text-muted);">
+        Runs asynchronously in the background. Supply a list of URLs, a root URL, or an XML sitemap.
+      </p>
+      <form id="batch-form">
+        <div class="cs-form-group">
+          <label for="batch-type">Input Type</label>
+          <select id="batch-type" class="cs-select">
+            <option value="urls">List of URLs (one per line)</option>
+            <option value="sitemap">XML Sitemap URL or XML content</option>
+            <option value="root">Root URL (auto-discover pages)</option>
+          </select>
+        </div>
+        <div class="cs-form-group">
+          <label for="batch-input">URLs / Sitemap</label>
+          <textarea id="batch-input" class="cs-textarea" placeholder="https://www.myoriginalblog.com/ai-content-guide&#10;http://www.copyscape.com/example.html"></textarea>
+        </div>
+        <button id="batch-submit-btn" type="submit" class="cs-btn cs-btn-primary">Start Batch Search</button>
+      </form>
+      <div id="batch-feedback"></div>
+      <h3 style="margin-top:26px;font-size:17px;">Recent Batch Jobs</h3>
+      <div id="batch-jobs-list"></div>
+    </section>
+
+    <!-- TAB 4: PRIVATE INDEX -->
+    <section id="tab-private" class="cs-card hidden">
+      <h2 style="margin-top:0;font-size:20px;">Private Index Archive</h2>
+      <p style="font-size:13.8px;color:var(--cs-text-muted);">
+        Store internal drafts and archives in your isolated Realm Private Index to detect internal duplication via <code>psearch</code> or <code>cpsearch</code>.
+      </p>
+      <form id="private-form" class="cs-cards-2" style="margin-bottom:22px;align-items:end;">
+        <div class="cs-form-group" style="margin:0;">
+          <label for="priv-title">Document Title</label>
+          <input id="priv-title" type="text" class="cs-input" placeholder="Draft Title" required />
+        </div>
+        <div class="cs-form-group" style="margin:0;">
+          <label for="priv-ext-id">External ID (optional)</label>
+          <input id="priv-ext-id" type="text" class="cs-input" placeholder="ART-2026-09" />
+        </div>
+        <div class="cs-form-group" style="margin:0;grid-column:1 / -1;">
+          <label for="priv-content">Document Text</label>
+          <textarea id="priv-content" class="cs-textarea" style="min-height:95px;" placeholder="Paste archive text..." required></textarea>
+        </div>
+        <div>
+          <button type="submit" class="cs-btn cs-btn-primary">Add to Private Index</button>
+        </div>
+      </form>
+      <div id="private-list"></div>
+    </section>
+
+    <!-- TAB 5: SITE EXCLUSIONS -->
+    <section id="tab-exclusions" class="cs-card hidden">
+      <h2 style="margin-top:0;font-size:20px;">Excluded Sites</h2>
+      <p style="font-size:13.8px;color:var(--cs-text-muted);">
+        Ignore domains you own or authorize so they are filtered out of search results.
+      </p>
+      <form id="excl-form" style="display:flex;gap:10px;max-width:480px;margin-bottom:18px;">
+        <input id="excl-domain" type="text" class="cs-input" placeholder="example.com" required />
+        <button type="submit" class="cs-btn cs-btn-primary">Exclude Domain</button>
+      </form>
+      <div id="excl-list"></div>
+    </section>
+
+    <!-- TAB 6: CASE TRACKING -->
+    <section id="tab-cases" class="cs-card hidden">
+      <h2 style="margin-top:0;font-size:20px;">Case Tracking &amp; Follow-up</h2>
+      <p style="font-size:13.8px;color:var(--cs-text-muted);">
+        Track online infringement cases, outreach status, and DMCA follow-up notes.
+      </p>
+      <form id="case-form" class="cs-cards-2" style="margin-bottom:20px;">
+        <div class="cs-form-group" style="margin:0;">
+          <label for="case-source">Your Original URL</label>
+          <input id="case-source" type="text" class="cs-input" placeholder="https://yoursite.com/post" required />
+        </div>
+        <div class="cs-form-group" style="margin:0;">
+          <label for="case-infringing">Infringing URL</label>
+          <input id="case-infringing" type="text" class="cs-input" placeholder="https://scraper.com/copy" required />
+        </div>
+        <div class="cs-form-group" style="margin:0;grid-column:1 / -1;">
+          <label for="case-notes">Notes</label>
+          <input id="case-notes" type="text" class="cs-input" placeholder="Contacted webmaster / DMCA sent..." />
+        </div>
+        <div>
+          <button type="submit" class="cs-btn cs-btn-primary">Create Case</button>
+        </div>
+      </form>
+      <div id="cases-list"></div>
+    </section>
+
+    <!-- TAB 7: TEAM MANAGEMENT -->
+    <section id="tab-team" class="cs-card hidden">
+      <h2 style="margin-top:0;font-size:20px;">Team Management</h2>
+      <p style="font-size:13.8px;color:var(--cs-text-muted);">
+        Link collaborator sub-accounts, allocate prepaid credits, and share your Private Index &amp; exclusions.
+      </p>
+      <form id="team-form" class="cs-cards-2" style="margin-bottom:20px;">
+        <div class="cs-form-group" style="margin:0;">
+          <label for="tm-user">Collaborator Username</label>
+          <input id="tm-user" type="text" class="cs-input" required />
+        </div>
+        <div class="cs-form-group" style="margin:0;">
+          <label for="tm-email">Email</label>
+          <input id="tm-email" type="email" class="cs-input" required />
+        </div>
+        <div class="cs-form-group" style="margin:0;">
+          <label for="tm-pass">Password</label>
+          <input id="tm-pass" type="password" class="cs-input" required />
+        </div>
+        <div class="cs-form-group" style="margin:0;">
+          <label for="tm-credits">Initial Credit Allocation ($)</label>
+          <input id="tm-credits" type="number" step="0.5" min="0" value="2.0" class="cs-input" />
+        </div>
+        <div>
+          <button type="submit" class="cs-btn cs-btn-primary">Add Collaborator</button>
+        </div>
+      </form>
+      <div id="team-list"></div>
+    </section>
+  </main>
+
+  <footer id="cs-footer" class="cs-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/premium.js"></script>
+</body>
+</html>

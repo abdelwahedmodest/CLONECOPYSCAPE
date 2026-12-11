@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copyscape Products</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="cs-header" class="cs-header"></header>
+
+  <main class="container" style="padding-top:28px;padding-bottom:48px;">
+    <h1 style="margin:0 0 8px;font-size:28px;color:#0f172a;">Our Products</h1>
+    <p style="margin:0 0 24px;color:var(--cs-text-muted);font-size:14.5px;">
+      Seven specialized modules covering quick free URL checks, 1-to-1 comparison, deterrent banners, bulk audits, continuous monitoring, and API automation.
+    </p>
+
+    <div class="cs-cards-2">
+      <div class="cs-card">
+        <h3>Copyscape Free Search</h3>
+        <p style="font-size:14px;color:var(--cs-text-muted);">Free public URL duplicate check (up to 10 results, shared per-domain quota).</p>
+        <a href="/">Launch Free Search &rarr;</a>
+      </div>
+      <div class="cs-card">
+        <h3>Free Comparison Tool</h3>
+        <p style="font-size:14px;color:var(--cs-text-muted);">Compare any two URLs or pasted texts side-by-side with word counts and percentages.</p>
+        <a href="/compare.php">Open Comparison Tool &rarr;</a>
+      </div>
+      <div class="cs-card">
+        <h3>Free Plagiarism Banners</h3>
+        <p style="font-size:14px;color:var(--cs-text-muted);">24 official "Protected by Copyscape" badges across Banners, Stamps, and Seals.</p>
+        <a href="/banners.php">Browse Banner Gallery &rarr;</a>
+      </div>
+      <div class="cs-card">
+        <h3>Copyscape Premium</h3>
+        <p style="font-size:14px;color:var(--cs-text-muted);">Prepaid ($0.03 / 200 words + $0.01 / 100 words), PDF/Word upload, Batch Search (10,000 pages), Private Index, Team &amp; Case Tracking.</p>
+        <a href="/premium.php">Open Premium Workspace &rarr;</a>
+      </div>
+      <div class="cs-card">
+        <h3>Copysentry</h3>
+        <p style="font-size:14px;color:var(--cs-text-muted);">Automated weekly ($4.95/mo/10 pages) or daily ($19.95/mo/10 pages) web monitoring with email alerts.</p>
+        <a href="/copysentry.php">Configure Copysentry &rarr;</a>
+      </div>
+      <div class="cs-card">
+        <h3>Copyscape API</h3>
+        <p style="font-size:14px;color:var(--cs-text-muted);">REST integration supporting <code>csearch</code>, <code>psearch</code>, <code>cpsearch</code>, <code>aicheck</code>, and <code>pindexadd</code> in XML, JSON, and HTML.</p>
+        <a href="/api-guide.php">View API Guide &rarr;</a>
+      </div>
+      <div class="cs-card" id="enterprise" style="grid-column:1 / -1;">
+        <h3>Copyscape Enterprise</h3>
+        <p style="font-size:14px;color:var(--cs-text-muted);">
+          Dedicated private-cloud or on-premises deployment (web interface + API) for large organizations with strict data-isolation and security requirements.
+        </p>
+        <a href="/contact.php">Request Enterprise Quote &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <footer id="cs-footer" class="cs-footer"></footer>
+  <script src="/js/common.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", () => CopyscapeUI.initChrome("default"));</script>
+</body>
+</html>

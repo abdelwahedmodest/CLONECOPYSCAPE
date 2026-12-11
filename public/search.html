@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copyscape Search Results</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="cs-header" class="cs-header"></header>
+
+  <main class="container">
+    <div id="search-loading" style="padding:40px 0;text-align:center;">
+      <span class="cs-spinner cs-spinner-dark"></span> Loading search report...
+    </div>
+
+    <div id="search-error" class="hidden"></div>
+
+    <div id="search-view" class="hidden">
+      <div id="status-banner" class="cs-status-banner"></div>
+
+      <div class="cs-results-layout">
+        <div>
+          <div id="checked-label" class="cs-checked-label"></div>
+          <div id="quota-notice"></div>
+          <div id="results-list"></div>
+        </div>
+
+        <aside class="cs-summary-box">
+          <h3>Plagiarism Summary</h3>
+          <div class="cs-summary-metric">
+            <div class="label">Overall Duplicate Score</div>
+            <div class="val" id="summary-max-score">0% maximum match</div>
+          </div>
+          <div class="cs-summary-metric">
+            <div class="label">Total Sources Found</div>
+            <div class="val" id="summary-total-sources">0 pages</div>
+          </div>
+          <div class="cs-summary-metric">
+            <div class="label">Combined Overlap</div>
+            <div class="val" id="summary-combined">0 words (0%)</div>
+          </div>
+
+          <div class="cs-summary-feature-box">
+            <strong>Premium Search features</strong>
+            <div style="display:flex;align-items:flex-start;gap:8px;margin-top:8px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e3a5f" stroke-width="1.8" style="flex-shrink:0;margin-top:2px;">
+                <path d="M12 3l8 3v6c0 5-3.4 8.8-8 10-4.6-1.2-8-5-8-10V6l8-3z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+              <span>Protected by Copysentry - Auto-scan your site daily or weekly</span>
+            </div>
+            <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px;">
+              <a href="/copysentry.php">Set up Copysentry Alert &rarr;</a>
+              <a href="/premium.php">Run Unlimited Premium Scan &rarr;</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer id="cs-footer" class="cs-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/search.js"></script>
+</body>
+</html>

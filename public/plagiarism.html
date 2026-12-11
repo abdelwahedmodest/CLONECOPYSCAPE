@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plagiarism Information &amp; Resources - Copyscape</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="cs-header" class="cs-header"></header>
+
+  <main class="container" style="padding-top:28px;padding-bottom:48px;">
+    <h1 style="margin:0 0 18px;font-size:28px;color:#0f172a;">Understanding &amp; Responding to Plagiarism</h1>
+
+    <div class="cs-card" id="about" style="margin-bottom:18px;">
+      <h2 style="margin-top:0;font-size:19px;">About Plagiarism</h2>
+      <p style="font-size:14px;color:var(--cs-text-muted);margin:0;">
+        Copyscape identifies matching text on the public web or in your Private Index and provides exact matched word counts and percentage overlap per source. Because matches can represent unauthorized copying, authorized syndication, or quoted references, editors should inspect ellipses, quotation marks, and publication context.
+      </p>
+    </div>
+
+    <div class="cs-card" id="ai" style="margin-bottom:18px;">
+      <h2 style="margin-top:0;font-size:19px;">Plagiarism and Generative AI</h2>
+      <p style="font-size:14px;color:var(--cs-text-muted);margin:0;">
+        Standard string-matching detects verbatim and lightly edited web copies, while Copyscape's dedicated <a href="/premium.php#aicheck"><code>aicheck</code></a> detector evaluates stylometric patterns to score synthetic AI-generated text independently from web plagiarism checks.
+      </p>
+    </div>
+
+    <div class="cs-card" id="preventing" style="margin-bottom:18px;">
+      <h2 style="margin-top:0;font-size:19px;">Preventing Plagiarism</h2>
+      <p style="font-size:14px;color:var(--cs-text-muted);margin:0;">
+        Deter scrapers visually with <a href="/banners.php">Free Plagiarism Banners</a>, monitor key landing pages automatically with <a href="/copysentry.php">Copysentry</a>, and run pre-publication checks on commissioned drafts using <a href="/premium.php">Copyscape Premium</a>.
+      </p>
+    </div>
+
+    <div class="cs-card" id="responding" style="margin-bottom:18px;">
+      <h2 style="margin-top:0;font-size:19px;">Responding to Plagiarism</h2>
+      <p style="font-size:14px;color:var(--cs-text-muted);margin:0;">
+        Document matching passages with side-by-side <a href="/compare.php">Compare</a> reports, log outreach in <a href="/premium.php">Case Tracking</a>, contact the site owner for attribution or removal, or submit a formal DMCA notice to the hosting provider.
+      </p>
+    </div>
+
+    <div class="cs-card" id="resources">
+      <h2 style="margin-top:0;font-size:19px;">Online Resources</h2>
+      <p style="font-size:14px;color:var(--cs-text-muted);margin:0;">
+        Explore <a href="/api-guide.php">API documentation</a>, <a href="/faqs.php">FAQs</a>, and sister tools <a href="/about.php#siteliner">Siteliner</a> (internal site duplicate analysis up to 25,000 pages) and <a href="/about.php#giga">Giga Alert</a>.
+      </p>
+    </div>
+  </main>
+
+  <footer id="cs-footer" class="cs-footer"></footer>
+  <script src="/js/common.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", () => CopyscapeUI.initChrome("default"));</script>
+</body>
+</html>

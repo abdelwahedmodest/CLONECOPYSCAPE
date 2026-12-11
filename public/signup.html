@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up - Copyscape</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="cs-header" class="cs-header"></header>
+
+  <main class="container" style="padding-top:44px;padding-bottom:60px;max-width:520px;">
+    <div class="cs-card">
+      <h1 style="margin-top:0;font-size:24px;">Create Your Copyscape Account</h1>
+      <p style="font-size:13.5px;color:var(--cs-text-muted);">
+        New accounts include $5.00 in welcome Realm DB test credits for Premium searches and API calls.
+      </p>
+      <form id="signup-form">
+        <div class="cs-form-group">
+          <label for="su-product">Product Selection</label>
+          <select id="su-product" class="cs-select">
+            <option value="premium">Copyscape Premium ($0.03 / 200 words + $0.01 / 100 words)</option>
+            <option value="copysentry">Copysentry (Automated Weekly / Daily Alerts)</option>
+          </select>
+        </div>
+        <div class="cs-form-group">
+          <label for="su-user">Username</label>
+          <input id="su-user" type="text" class="cs-input" required />
+        </div>
+        <div class="cs-form-group">
+          <label for="su-email">Email Address</label>
+          <input id="su-email" type="email" class="cs-input" required />
+        </div>
+        <div class="cs-form-group">
+          <label for="su-pass">Password</label>
+          <input id="su-pass" type="password" class="cs-input" required />
+        </div>
+        <button type="submit" class="cs-btn cs-btn-primary" style="width:100%;">Create Account</button>
+      </form>
+      <div id="signup-error"></div>
+    </div>
+  </main>
+
+  <footer id="cs-footer" class="cs-footer"></footer>
+  <script src="/js/common.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      await CopyscapeUI.initChrome("default");
+      const prod = new URLSearchParams(window.location.search).get("product");
+      if (prod === "copysentry") document.getElementById("su-product").value = "copysentry";
+
+      document.getElementById("signup-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById("signup-error");
+        errEl.innerHTML = "";
+        const selected = document.getElementById("su-product").value;
+        try {
+          await CopyscapeUI.apiFetch("/api/web/auth/signup", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              username: document.getElementById("su-user").value,
+              email: document.getElementById("su-email").value,
+              password: document.getElementById("su-pass").value,
+              plan: "premium",
+              copysentryTier: selected === "copysentry" ? "standard" : "none",
+            }),
+          });
+          window.location.href = selected === "copysentry" ? "/copysentry.php" : "/account.php";
+        } catch (err) {
+          errEl.innerHTML = `<div class="cs-alert cs-alert-error">${CopyscapeUI.escapeHtml(err.message)}</div>`;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

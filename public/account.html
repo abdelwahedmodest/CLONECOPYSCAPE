@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account - Copyscape</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="cs-header" class="cs-header"></header>
+
+  <main class="container" style="padding-top:28px;padding-bottom:48px;">
+    <h1 style="margin:0 0 18px;font-size:28px;color:#0f172a;">My Copyscape Account</h1>
+    <div id="acc-gate" class="cs-alert cs-alert-warning hidden">
+      Please <a href="/login.php">log in</a> to access your account dashboard.
+    </div>
+
+    <div id="acc-view" class="hidden">
+      <div class="cs-cards-2" style="margin-bottom:24px;">
+        <div class="cs-card">
+          <h2 style="margin-top:0;font-size:18px;">Credits &amp; Top-Up</h2>
+          <div style="font-size:28px;font-weight:700;color:var(--cs-navy);margin-bottom:10px;" id="acc-credits">$0.00</div>
+          <p style="font-size:13.5px;color:var(--cs-text-muted);margin-bottom:14px;">
+            Rate: $0.03 per search up to 200 words + $0.01 per additional 100 words.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="cs-btn cs-btn-secondary cs-btn-sm topup-btn" data-amt="5">+$5</button>
+            <button class="cs-btn cs-btn-secondary cs-btn-sm topup-btn" data-amt="10">+$10</button>
+            <button class="cs-btn cs-btn-secondary cs-btn-sm topup-btn" data-amt="25">+$25</button>
+            <button class="cs-btn cs-btn-secondary cs-btn-sm topup-btn" data-amt="50">+$50</button>
+          </div>
+        </div>
+
+        <div class="cs-card">
+          <h2 style="margin-top:0;font-size:18px;">API Credentials &amp; Spend Limit</h2>
+          <p style="font-size:13.5px;margin:0 0 6px;">Username (<code>u</code>): <strong id="acc-username"></strong></p>
+          <p style="font-size:13.5px;margin:0 0 12px;">API Key (<code>k</code>): <code id="acc-apikey"></code></p>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+            <label for="acc-limit" style="font-size:13px;font-weight:600;">Max Spend / Query ($):</label>
+            <input id="acc-limit" type="number" step="0.1" min="0" class="cs-input" style="width:110px;" />
+            <button id="acc-save-limit" class="cs-btn cs-btn-primary cs-btn-sm">Save</button>
+            <button id="acc-regen-key" class="cs-btn cs-btn-secondary cs-btn-sm">Regenerate Key</button>
+          </div>
+          <a href="/api-guide.php" style="font-size:13.5px;">Open API Guide &amp; Interactive Tester &rarr;</a>
+        </div>
+      </div>
+
+      <div class="cs-card">
+        <h2 style="margin-top:0;font-size:18px;">Recent Search History</h2>
+        <div id="acc-history"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="cs-footer" class="cs-footer"></footer>
+  <script src="/js/common.js"></script>
+  <script src="/js/account.js"></script>
+</body>
+</html>

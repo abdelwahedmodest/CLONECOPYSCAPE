@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help, FAQs &amp; Contact Us - Copyscape</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="cs-header" class="cs-header"></header>
+
+  <main class="container" style="padding-top:28px;padding-bottom:48px;">
+    <h1 style="margin:0 0 18px;font-size:28px;color:#0f172a;">Help Center &amp; FAQs</h1>
+
+    <div class="cs-card" style="margin-bottom:22px;">
+      <h2 style="margin-top:0;font-size:19px;">Frequently Asked Questions</h2>
+      <p><strong>Why did I see a free scan quota limit?</strong><br>
+      <span style="font-size:14px;color:var(--cs-text-muted);">Free searches enforce a shared quota per domain (3 free scans) and display up to 10 results. Copyscape Premium removes both limits.</span></p>
+
+      <p><strong>How is Copyscape Premium priced?</strong><br>
+      <span style="font-size:14px;color:var(--cs-text-muted);">Prepaid pay-as-you-go: $0.03 for up to 200 words, plus $0.01 for each additional 100 words (or part thereof). E.g., 200 words = $0.03, 300 words = $0.04, 301 words = $0.05.</span></p>
+
+      <p style="margin-bottom:0;"><strong>How do I test the API without spending credits?</strong><br>
+      <span style="font-size:14px;color:var(--cs-text-muted);">Pass <code>x=1</code> to <code>/api/</code> to run a free test query against <code>http://www.copyscape.com/example.html</code>.</span></p>
+    </div>
+
+    <div class="cs-card" id="contact">
+      <h2 style="margin-top:0;font-size:19px;">Contact Us</h2>
+      <form id="contact-form" style="max-width:560px;">
+        <div class="cs-form-group">
+          <label for="ct-name">Your Name</label>
+          <input id="ct-name" type="text" class="cs-input" required />
+        </div>
+        <div class="cs-form-group">
+          <label for="ct-email">Email Address</label>
+          <input id="ct-email" type="email" class="cs-input" required />
+        </div>
+        <div class="cs-form-group">
+          <label for="ct-subject">Subject</label>
+          <input id="ct-subject" type="text" class="cs-input" value="General Support" required />
+        </div>
+        <div class="cs-form-group">
+          <label for="ct-msg">Message</label>
+          <textarea id="ct-msg" class="cs-textarea" required></textarea>
+        </div>
+        <button type="submit" class="cs-btn cs-btn-primary">Send Message</button>
+      </form>
+      <div id="ct-feedback"></div>
+    </div>
+  </main>
+
+  <footer id="cs-footer" class="cs-footer"></footer>
+  <script src="/js/common.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      await CopyscapeUI.initChrome("default");
+      document.getElementById("contact-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fb = document.getElementById("ct-feedback");
+        fb.innerHTML = "";
+        try {
+          await CopyscapeUI.apiFetch("/api/web/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: document.getElementById("ct-name").value,
+              email: document.getElementById("ct-email").value,
+              subject: document.getElementById("ct-subject").value,
+              message: document.getElementById("ct-msg").value,
+            }),
+          });
+          e.target.reset();
+          fb.innerHTML = `<div class="cs-alert cs-alert-success">Message saved in Realm DB. Thank you for contacting Copyscape Support.</div>`;
+        } catch (err) {
+          fb.innerHTML = `<div class="cs-alert cs-alert-error">${CopyscapeUI.escapeHtml(err.message)}</div>`;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copyscape - Free Plagiarism Banners</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="cs-header" class="cs-header"></header>
+
+  <main class="container" style="padding-top:28px;padding-bottom:48px;">
+    <h1 style="margin:0 0 8px;font-size:28px;color:#0f172a;">Free Plagiarism Banners</h1>
+    <p style="margin:0 0 22px;color:var(--cs-text-muted);font-size:14.5px;">
+      Place a free <strong>Protected by Copyscape</strong> badge on original web pages you own to deter content theft.
+      Click any of the 24 variants below to retrieve its HTML embed code.
+    </p>
+
+    <div class="cs-tabs" id="banner-tabs">
+      <button class="cs-tab-btn active" data-type="all">All 24 Variants</button>
+      <button class="cs-tab-btn" data-type="banner">Standard Banners (16)</button>
+      <button class="cs-tab-btn" data-type="stamp">Stamps (4)</button>
+      <button class="cs-tab-btn" data-type="seal">Seals (4)</button>
+    </div>
+
+    <div id="banner-code-box" class="cs-card hidden" style="margin-bottom:22px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+        <strong id="banner-selected-title">Selected Banner HTML Code</strong>
+        <button id="copy-banner-code" class="cs-btn cs-btn-primary cs-btn-sm">Copy HTML Code</button>
+      </div>
+      <div id="banner-code-preview" class="cs-code"></div>
+      <div id="banner-copy-status" style="font-size:12.5px;color:var(--cs-green-url);margin-top:6px;"></div>
+    </div>
+
+    <div id="banner-gallery" class="cs-banner-grid"></div>
+  </main>
+
+  <footer id="cs-footer" class="cs-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/banners.js"></script>
+</body>
+</html>

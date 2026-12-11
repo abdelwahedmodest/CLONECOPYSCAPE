@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copyscape Plagiarism Checker - Duplicate Content Detection</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="cs-header" class="cs-header"></header>
+
+  <main>
+    <!-- 1. Hero Section (matching 3.jpeg) -->
+    <section class="cs-hero">
+      <div class="container">
+        <h1>Search for plagiarism and duplicate content</h1>
+        <p class="cs-hero-sub">
+          The world's most trusted plagiarism checker. Copyscape finds copies of your web pages and protects your original content.
+        </p>
+
+        <div class="cs-search-box-wrap">
+          <form id="home-scan-form" class="cs-search-form">
+            <input
+              id="home-scan-url"
+              type="text"
+              placeholder="Search for copies of your content on the web."
+              aria-label="Enter URL to scan"
+              required
+            />
+            <button id="home-scan-btn" type="submit" class="cs-btn cs-btn-primary">
+              Scan Now
+            </button>
+          </form>
+
+          <div class="cs-search-helper">
+            <span>
+              Enter a URL to check for duplicates on the web.
+              (<a href="#" id="demo-url-link">Try demo URL</a>)
+            </span>
+            <span>
+              <a href="/signup.php?product=premium"><strong>Sign Up for Copyscape Premium</strong></a>
+              (For unlimited searches, API and more)
+            </span>
+          </div>
+
+          <div id="home-scan-feedback"></div>
+        </div>
+
+        <!-- 3-Column Feature Pillars (matching 3.jpeg) -->
+        <div class="cs-pillars">
+          <a class="cs-pillar" href="/premium.php" style="text-decoration:none;">
+            <svg class="cs-pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="9" r="6"/>
+              <path d="M9 14.5L7 22l5-2.5L17 22l-2-7.5"/>
+            </svg>
+            <div>
+              <h3>Copyscape Premium</h3>
+              <p>More powerful search, offline content checking, API access.</p>
+            </div>
+          </a>
+
+          <a class="cs-pillar" href="/copysentry.php" style="text-decoration:none;">
+            <svg class="cs-pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 3l8 3v6c0 5-3.4 8.8-8 10-4.6-1.2-8-5-8-10V6l8-3z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+            <div>
+              <h3>Copysentry</h3>
+              <p>Continuous automatic protection monitoring for your site.</p>
+            </div>
+          </a>
+
+          <a class="cs-pillar" href="/compare.php" style="text-decoration:none;">
+            <svg class="cs-pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 6h16M4 12h16M4 18h16"/>
+              <circle cx="9" cy="6" r="2" fill="#fff"/>
+              <circle cx="15" cy="12" r="2" fill="#fff"/>
+              <circle cx="10" cy="18" r="2" fill="#fff"/>
+            </svg>
+            <div>
+              <h3>Free Tools &amp; Comparison</h3>
+              <p>Compare text and check plagiarized content easily.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Media Authority -->
+    <section class="cs-section cs-section-alt">
+      <div class="container">
+        <h2 class="cs-section-title">Trusted and Cited Across Leading Publications</h2>
+        <p class="cs-section-lead">
+          Since launching in 2004, Copyscape has been recognized worldwide by media outlets, publishers, and legal teams.
+        </p>
+        <div class="cs-press-grid">
+          <div class="cs-press-card"><div class="cs-press-logo">Time</div><p class="cs-press-quote">"An essential online watchdog for original publishers."</p></div>
+          <div class="cs-press-card"><div class="cs-press-logo">NBC News</div><p class="cs-press-quote">"Tracks down unauthorized web copies in seconds."</p></div>
+          <div class="cs-press-card"><div class="cs-press-logo">CBS News</div><p class="cs-press-quote">"The go-to standard for verifying digital originality."</p></div>
+          <div class="cs-press-card"><div class="cs-press-logo">BBC News</div><p class="cs-press-quote">"A vital defense against automated web scraping."</p></div>
+          <div class="cs-press-card"><div class="cs-press-logo">Forbes</div><p class="cs-press-quote">"Protects brand SEO equity and editorial investments."</p></div>
+          <div class="cs-press-card"><div class="cs-press-logo">Wired</div><p class="cs-press-quote">"Built for fast, no-nonsense duplicate detection."</p></div>
+          <div class="cs-press-card"><div class="cs-press-logo">Bloomberg BusinessWeek</div><p class="cs-press-quote">"Enterprise-ready content protection at scale."</p></div>
+          <div class="cs-press-card"><div class="cs-press-logo">The Guardian</div><p class="cs-press-quote">"Helps journalists trace republished articles online."</p></div>
+          <div class="cs-press-card"><div class="cs-press-logo">The Independent</div><p class="cs-press-quote">"Simple, transparent, and decisive verification."</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Value Blocks -->
+    <section class="cs-section">
+      <div class="container">
+        <div class="cs-cards-3">
+          <div class="cs-card">
+            <h3>The Original and Best</h3>
+            <p style="font-size:14px;color:var(--cs-text-muted);">
+              Founded in 2004 by Indigo Stream Technologies, Copyscape pioneered web duplicate detection and powers millions of editorial, SEO, and WordPress checks.
+            </p>
+            <div style="margin-top:16px;display:flex;gap:12px;align-items:center;">
+              <a class="cs-btn cs-btn-primary cs-btn-sm" href="/signup.php">Get Started</a>
+              <a href="/about.php" style="font-size:13.5px;font-weight:600;">Learn More &rarr;</a>
+            </div>
+          </div>
+
+          <div class="cs-card">
+            <h3>Embrace AI with Confidence</h3>
+            <p style="font-size:14px;color:var(--cs-text-muted);">
+              Check drafts against both public web pages and AI text patterns with our dedicated <code>aicheck</code> detector before publication.
+            </p>
+            <div style="margin-top:16px;">
+              <a href="/premium.php#aicheck" style="font-size:13.5px;font-weight:600;">Learn More &rarr;</a>
+            </div>
+          </div>
+
+          <div class="cs-card">
+            <h3>Check Before You Publish</h3>
+            <p style="font-size:14px;color:var(--cs-text-muted);">
+              Paste drafts, upload PDF or Word files, audit up to 10,000 pages in Batch Search, or integrate via the Copyscape REST API.
+            </p>
+            <div style="margin-top:16px;">
+              <a href="/premium.php" style="font-size:13.5px;font-weight:600;">Learn More &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. B2B Testimonials -->
+    <section class="cs-section cs-section-alt">
+      <div class="container">
+        <h2 class="cs-section-title">Hear it from our Customers</h2>
+        <p class="cs-section-lead">Leading content platforms and editorial agencies rely on Copyscape every day.</p>
+        <div class="cs-cards-3">
+          <div class="cs-card">
+            <div style="font-weight:800;font-size:16px;color:var(--cs-navy);margin-bottom:8px;">Jasper</div>
+            <p style="font-size:13.8px;color:var(--cs-text-muted);margin:0;">
+              "Copyscape API integration gives our users instant confidence that their marketing drafts are unique before going live."
+            </p>
+          </div>
+          <div class="cs-card">
+            <div style="font-weight:800;font-size:16px;color:var(--cs-navy);margin-bottom:8px;">Topcontent</div>
+            <p style="font-size:13.8px;color:var(--cs-text-muted);margin:0;">
+              "Pre-publication checks and Private Index verification keep our multilingual agency workflows fast and reliable."
+            </p>
+          </div>
+          <div class="cs-card">
+            <div style="font-weight:800;font-size:16px;color:var(--cs-navy);margin-bottom:8px;">ContentWriters</div>
+            <p style="font-size:13.8px;color:var(--cs-text-muted);margin:0;">
+              "Source-level word counts and side-by-side comparisons help our editors approve or revise deliverables in seconds."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Complementary Products -->
+    <section class="cs-section">
+      <div class="container">
+        <div class="cs-cards-2">
+          <div class="cs-card">
+            <h3>Get Automated Plagiarism Alerts</h3>
+            <p style="font-size:14px;color:var(--cs-text-muted);">
+              <strong>Copysentry</strong> monitors your registered pages automatically—weekly (Standard) or daily (Professional)—and alerts you by email whenever a new copy appears online.
+            </p>
+            <a href="/copysentry.php" style="font-size:13.8px;font-weight:600;">Learn More &rarr;</a>
+          </div>
+          <div class="cs-card" style="display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;">
+            <div style="flex:1;min-width:220px;">
+              <h3>Protect your content with Banners</h3>
+              <p style="font-size:14px;color:var(--cs-text-muted);">
+                Add a free <em>Protected by Copyscape</em> warning badge to your original website pages. 24 sizes and colorways available.
+              </p>
+              <a href="/banners.php" style="font-size:13.8px;font-weight:600;">Learn More &rarr;</a>
+            </div>
+            <div>
+              <img src="/banners/img/copyscape-banner-white-130x46.svg" alt="Protected by Copyscape" width="130" height="46" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Footer -->
+  <footer id="cs-footer" class="cs-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

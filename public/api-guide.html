@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copyscape Premium - API Guide &amp; Tester</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="cs-header" class="cs-header"></header>
+
+  <main class="container" style="padding-top:28px;padding-bottom:48px;">
+    <h1 style="margin:0 0 8px;font-size:28px;color:#0f172a;">Copyscape Premium API Guide</h1>
+    <p style="margin:0 0 22px;color:var(--cs-text-muted);font-size:14.5px;">
+      REST endpoint: <code>/api/</code> (supports HTTP GET for URLs and HTTP POST form-urlencoded or Raw POST for text and AI detection).
+    </p>
+
+    <div class="cs-card" style="margin-bottom:24px;">
+      <h2 style="margin-top:0;font-size:19px;">Supported Operations (<code>o</code>)</h2>
+      <table class="cs-table">
+        <thead><tr><th>Operation</th><th>Method</th><th>Required Params</th><th>Optional Params</th><th>Pricing &amp; Role</th></tr></thead>
+        <tbody>
+          <tr><td><code>csearch</code></td><td>GET / POST</td><td><code>u, k, o, (q or e+t)</code></td><td><code>c (0-10), f (xml/json/html), i, l, x=1</code></td><td>Public index ($0.03/200w + $0.01/100w)</td></tr>
+          <tr><td><code>psearch</code></td><td>GET / POST</td><td><code>u, k, o, (q or e+t)</code></td><td><code>c (0-10), f, i, l, x=1</code></td><td>Private Index only (standard rate)</td></tr>
+          <tr><td><code>cpsearch</code></td><td>GET / POST</td><td><code>u, k, o, (q or e+t)</code></td><td><code>c (0-10), f, i, l, x=1</code></td><td>Combined public + Private (2x rate)</td></tr>
+          <tr><td><code>aicheck</code></td><td>POST</td><td><code>u, k, o, e, t, f (json/xml)</code></td><td><code>l</code></td><td>AI text generation detector (global + segment scores)</td></tr>
+          <tr><td><code>pindexadd</code></td><td>POST / GET</td><td><code>u, k, o, (e+t or q)</code></td><td><code>a (title), i (article ID), f</code></td><td>Add text or URL to Private Index</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cs-card">
+      <h2 style="margin-top:0;font-size:19px;">Interactive API Tester</h2>
+      <form id="api-test-form">
+        <div class="cs-cards-3" style="margin-bottom:14px;">
+          <div class="cs-form-group" style="margin:0;">
+            <label for="api-u">Username (<code>u</code>)</label>
+            <input id="api-u" type="text" class="cs-input" value="demo" required />
+          </div>
+          <div class="cs-form-group" style="margin:0;">
+            <label for="api-k">API Key (<code>k</code>)</label>
+            <input id="api-k" type="text" class="cs-input" value="cs_demo_key_2026" required />
+          </div>
+          <div class="cs-form-group" style="margin:0;">
+            <label for="api-o">Operation (<code>o</code>)</label>
+            <select id="api-o" class="cs-select">
+              <option value="csearch">csearch</option>
+              <option value="psearch">psearch</option>
+              <option value="cpsearch">cpsearch</option>
+              <option value="aicheck">aicheck</option>
+              <option value="pindexadd">pindexadd</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cs-cards-3" style="margin-bottom:14px;">
+          <div class="cs-form-group" style="margin:0;">
+            <label for="api-f">Format (<code>f</code>)</label>
+            <select id="api-f" class="cs-select">
+              <option value="json">json</option>
+              <option value="xml">xml</option>
+              <option value="html">html</option>
+            </select>
+          </div>
+          <div class="cs-form-group" style="margin:0;">
+            <label for="api-c">Comparison Depth (<code>c</code>: 0–10)</label>
+            <input id="api-c" type="number" min="0" max="10" value="5" class="cs-input" />
+          </div>
+          <div class="cs-form-group" style="margin:0;">
+            <label for="api-x">Test Mode (<code>x</code>)</label>
+            <select id="api-x" class="cs-select">
+              <option value="0">0 (Normal)</option>
+              <option value="1">1 (Free example.html test)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cs-form-group">
+          <label for="api-t">Text (<code>t</code> with <code>e=UTF-8</code>) or leave blank to use URL <code>q</code></label>
+          <textarea id="api-t" class="cs-textarea" style="min-height:90px;">The rapid adoption of generative AI has transformed how marketers produce written material, producing high volumes of copy across various sectors.</textarea>
+        </div>
+
+        <button type="submit" class="cs-btn cs-btn-primary">Execute /api/ Request</button>
+      </form>
+      <div id="api-out" class="cs-code hidden" style="margin-top:16px;"></div>
+    </div>
+  </main>
+
+  <footer id="cs-footer" class="cs-footer"></footer>
+  <script src="/js/common.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const user = await CopyscapeUI.initChrome("default");
+      if (user) {
+        document.getElementById("api-u").value = user.username;
+        document.getElementById("api-k").value = user.apiKey;
+      }
+
+      document.getElementById("api-test-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const out = document.getElementById("api-out");
+        out.classList.remove("hidden");
+        out.textContent = "Executing...";
+
+        const body = new URLSearchParams({
+          u: document.getElementById("api-u").value,
+          k: document.getElementById("api-k").value,
+          o: document.getElementById("api-o").value,
+          f: document.getElementById("api-f").value,
+          c: document.getElementById("api-c").value,
+          x: document.getElementById("api-x").value,
+          e: "UTF-8",
+          t: document.getElementById("api-t").value,
+        });
+
+        const res = await fetch("/api/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: body.toString(),
+        });
+        out.textContent = await res.text();
+      });
+    });
+  </script>
+</body>
+</html>

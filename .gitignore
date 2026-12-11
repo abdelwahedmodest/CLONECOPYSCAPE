@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Build artifacts & caches
+dist/
+build/
+__pycache__/
+.venv/
+*.log
+npm-debug.log*
+
+# Local Realm DB runtime files (regenerated on startup)
+data/
+*.realm
+*.realm.lock
+*.realm.note
+*.realm.management/
+
+# OS files
+.DS_Store
+Thumbs.db
